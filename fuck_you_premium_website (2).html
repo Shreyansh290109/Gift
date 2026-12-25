@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080705">
+<title>Fuck You — A Little Attitude</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#080705;--fg:#f7e8c4;--gold:#e9ad4d;--muted:#b8a88d;--line:rgba(233,173,77,.24);--panel:rgba(255,255,255,.035)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+body.light{--bg:#f5ead7;--fg:#21170b;--muted:#705d43;--line:rgba(133,83,19,.25);--panel:rgba(80,50,10,.05)}
+a{color:inherit;text-decoration:none}.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(8,7,5,.72);backdrop-filter:blur(16px)}
+body.light .site-header{background:rgba(245,234,215,.78)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:.06em;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:13px}.crown{font-size:29px}
+nav{display:flex;gap:clamp(18px,4vw,58px);font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--muted)}nav a{position:relative;padding:12px 0;transition:color .25s}nav a:hover,nav a.active{color:var(--gold)}nav a.active:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.theme{border:1px solid var(--gold);border-radius:99px;padding:8px 13px;background:transparent;color:var(--gold);font-size:18px;cursor:pointer;transition:.25s}.theme:hover{box-shadow:0 0 18px #e9ad4d66;transform:rotate(-8deg)}
+.hero{min-height:calc(100vh - 82px);position:relative;display:grid;place-items:center;text-align:center;padding:90px 22px 75px;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 45%,rgba(167,93,19,.17),transparent 48%),radial-gradient(ellipse at 10% 80%,rgba(117,67,28,.18),transparent 30%),radial-gradient(ellipse at 90% 75%,rgba(117,67,28,.14),transparent 30%)}
+.ambient{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+.orbit{position:absolute;width:min(78vw,1050px);height:220px;border:1px solid rgba(233,173,77,.35);border-radius:50%;transform:rotate(-7deg);top:33%;left:50%;translate:-50% -50%;filter:drop-shadow(0 0 7px #d78a2c55);z-index:-1}
+.orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd27c;box-shadow:0 0 18px 5px #d58a28;left:14%;top:10%}
+.crown-hero{font-size:clamp(55px,8vw,95px);line-height:1;margin-bottom:-8px;filter:drop-shadow(0 0 16px #d78a2c88);animation:float 4s ease-in-out infinite}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(76px,14.5vw,190px);line-height:.82;letter-spacing:-.055em;margin:24px 0 28px;font-weight:600;background:linear-gradient(110deg,#8d5019 0%,#ffe6a1 24%,#c47a24 44%,#fff0bc 59%,#9b5c1c 78%,#f7ce78 100%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 12px 35px #d38a3030;animation:shine 7s linear infinite;white-space:nowrap}
+.kicker{display:flex;align-items:center;justify-content:center;gap:22px;color:var(--fg);font-family:'Cormorant Garamond',serif;letter-spacing:.48em;font-size:clamp(12px,1.6vw,19px);text-transform:uppercase}.kicker:before,.kicker:after{content:"";width:clamp(35px,10vw,150px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker:after{transform:rotate(180deg)}
+.cta{margin-top:48px;border:1px solid #f4bc5e;border-radius:999px;padding:17px 35px;min-width:250px;background:linear-gradient(120deg,rgba(233,173,77,.08),rgba(233,173,77,.02));color:var(--fg);font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px #e9ad4d22,0 0 28px #e9ad4d33,inset 0 0 18px #e9ad4d0d;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.cta:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 0 12px #ffc66b,0 0 45px #e9ad4d66,inset 0 0 25px #e9ad4d22}.cta:active{transform:scale(.97)}
+.subline{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:19px;margin-top:22px}
+.scroll{position:absolute;bottom:25px;left:50%;translate:-50% 0;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:16px;display:grid;gap:9px;justify-items:center}.mouse{width:21px;height:36px;border:1px solid var(--gold);border-radius:14px;position:relative}.mouse:before{content:"";position:absolute;width:2px;height:7px;background:var(--gold);top:7px;left:8px;border-radius:2px;animation:wheel 1.5s infinite}
+.side-note{position:absolute;right:7%;bottom:18%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,2.3vw,28px);color:var(--gold);transform:rotate(-9deg)}
+.mood{position:absolute;left:5%;bottom:7%;border:1px solid var(--line);border-radius:99px;padding:13px 20px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:16px;background:var(--panel)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:8px;box-shadow:0 0 10px var(--gold)}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd27c;box-shadow:0 0 10px 2px #e9ad4d;animation:twinkle var(--d) ease-in-out infinite alternate;opacity:.6;pointer-events:none}
+.section{padding:110px 8vw;text-align:center;border-top:1px solid var(--line);background:var(--panel)}.section h2{font:600 clamp(38px,6vw,70px) 'Cormorant Garamond',serif;margin:0 0 18px;color:var(--gold)}.section p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:950px;margin:45px auto 0}.card{border:1px solid var(--line);background:var(--panel);padding:30px 22px;border-radius:14px;transition:.3s}.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 15px 40px #0004}.card b{display:block;color:var(--gold);font:600 26px 'Cormorant Garamond',serif;margin-bottom:8px}.card span{font-size:14px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px;letter-spacing:.12em}
+.toast{position:fixed;left:50%;bottom:35px;translate:-50% 30px;opacity:0;pointer-events:none;background:#171109;border:1px solid #e9ad4d;color:#ffe3a3;padding:16px 24px;border-radius:12px;box-shadow:0 10px 45px #0009;z-index:10;font-family:'Cormorant Garamond',serif;font-size:20px;transition:.35s;white-space:nowrap}.toast.show{opacity:1;translate:-50% 0}
+@keyframes shine{to{background-position:220% center}}@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}@keyframes twinkle{to{transform:translate(12px,-16px) scale(1.8);opacity:1}}
+@media(max-width:700px){.site-header{height:70px;padding:0 5vw}.brand{font-size:20px}nav{gap:13px;font-size:15px}nav a:nth-child(2),nav a:nth-child(3){display:none}.theme{font-size:15px;padding:7px 10px}.hero{min-height:calc(100svh - 70px);padding-top:65px}h1{font-size:clamp(65px,15vw,110px);white-space:normal}.orbit{width:100vw;height:150px;top:39%}.side-note{right:5%;bottom:17%;font-size:17px}.mood{left:5%;bottom:6%;font-size:13px}.scroll{bottom:22px}.cards{grid-template-columns:1fr}.section{padding:80px 7vw}.kicker{letter-spacing:.25em;gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home"><span class="crown">♛</span> FUCK YOU</a>
+  <nav aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" aria-label="Toggle light and dark theme">☼</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="ambient"></div><div class="orbit"></div>
+  <div class="content">
+    <div class="crown-hero">♛</div>
+    <h1>Fuck You</h1>
+    <div class="kicker">Just kidding... or am I?</div>
+    <button class="cta" id="dare">Click If You Dare <span aria-hidden="true">　→</span></button>
+    <div class="subline" id="subline">You're probably gonna click anyway... 😉</div>
+  </div>
+  <div class="side-note">Have a<br>nice day! :)</div>
+  <div class="mood">〽　Mood: Rude <i class="dot"></i></div>
+  <a class="scroll" href="#about"><span class="mouse"></span>Scroll Down <span>⌄</span></a>
+</section>
+<section class="section" id="about">
+  <h2>Not here to impress.</h2>
+  <p>A little bit of confidence, a touch of chaos, and absolutely no interest in being ordinary. This is your corner of the internet — unapologetically bold.</p>
+</section>
+<section class="section" id="features">
+  <h2>Premium attitude.</h2>
+  <div class="cards">
+    <div class="card"><b>01 / Unbothered</b><span>Zero unnecessary explanations. Maximum main-character energy.</span></div>
+    <div class="card"><b>02 / Unfiltered</b><span>Say less. Mean it more. Keep your standards expensive.</span></div>
+    <div class="card"><b>03 / Unforgettable</b><span>Make an entrance. Leave a little golden afterglow.</span></div>
+  </div>
+</section>
+<section class="section" id="contact">
+  <h2>Still here?</h2><p>Well, that's unexpected. Stay legendary. ✦</p>
+</section>
+</main>
+<footer>© 2026 · MADE WITH ATTITUDE</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Plot twist: you're actually awesome. ✨</div>
+<script>
+const toast=document.getElementById('toast'),dare=document.getElementById('dare');
+let toastTimer;
+dare.addEventListener('click',()=>{
+  toast.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
+  dare.innerHTML='Well played 😏　↻';
+  document.getElementById('subline').textContent='You clicked. I knew you would.';
+});
+document.getElementById('theme').addEventListener('click',e=>{
+  document.body.classList.toggle('light');
+  e.currentTarget.textContent=document.body.classList.contains('light')?'☾':'☼';
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+}));
+const hero=document.querySelector('.hero');
+for(let i=0;i<48;i++){
+  const s=document.createElement('i');s.className='spark';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--d',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';
+  hero.appendChild(s);
+}
+</script>
+</body>
+</html>
